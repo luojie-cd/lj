@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI 服务项目 – 聊天助手</title>
+  <style>
+    html,body{margin:0;height:100%}
+    .chat-wrapper{
+      height:100%;
+      display:flex;
+      flex-direction:column;
+    }
+    .chat-header{
+      padding:12px 16px;
+      background:#f5f5f5;
+      font-size:16px;
+      font-weight:bold;
+      border-bottom:1px solid #e0e0e0;
+    }
+    .chat-body{
+      flex:1;
+      position:relative;
+    }
+    .chat-body iframe{
+      position:absolute;
+      top:0;left:0;
+      width:100%;
+      height:100%;
+      border:0;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-wrapper">
+    <div class="chat-header">AI 聊天助手（Dify 驱动）</div>
+    <div class="chat-body">
+      <iframe
+        src="http://111.8.123.162:50001/chatbot/mLPPFTLkoMMGJ7zD"
+        allow="microphone"
+        title="AI Chat">
+      </iframe>
+    </div>
+  </div>
+</body>
+</html>

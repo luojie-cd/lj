@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI 业务应用门户</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* Reset */
+    *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;}
+    html,body{height:100%;}
+    a{text-decoration:none;color:inherit;}
+
+    /* 布局 */
+    .layout{display:flex;height:100%;}
+    /* 左侧固定侧边栏 */
+    .sidebar{
+      width:220px;
+      background:#001529;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      padding-top:24px;
+    }
+    .sidebar .logo{
+      font-size:18px;
+      font-weight:bold;
+      text-align:center;
+      margin-bottom:32px;
+    }
+    .sidebar ul{list-style:none;}
+    .sidebar li{
+      padding:14px 24px;
+      cursor:pointer;
+      transition:background .2s;
+    }
+    .sidebar li:hover,
+    .sidebar li.active{background:#1890ff;}
+    /* 右侧区域 */
+    .main{flex:1;display:flex;flex-direction:column;}
+    /* 页眉 */
+    .header{
+      height:64px;
+      background:#fff;
+      border-bottom:1px solid #e8e8e8;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 24px;
+    }
+    .header .welcome{font-size:16px;}
+    .header .time{font-size:14px;color:#666;}
+    /* 内容区：iframe 占满剩余高度 */
+    .content{flex:1;position:relative;}
+    .content iframe{width:100%;height:100%;border:none;}
+    /* 页脚 */
+    .footer{
+      height:48px;
+      background:#f5f5f5;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:13px;
+      color:#666;
+    }
+    /* 汉堡按钮 */
+.hamburger{
+  position:absolute;
+  top:16px;
+  left:16px;
+  z-index:10;
+  background:none;
+  border:none;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.hamburger span{
+  width:20px;
+  height:2px;
+  background:#fff;
+  transition:.3s;
+}
+/* 折叠状态：整体宽度缩到 60px，文字隐藏 */
+body.collapsed .sidebar{
+  width:60px;
+}
+body.collapsed .sidebar .logo,
+body.collapsed .sidebar li{
+  font-size:0;
+  padding-left:18px;   /* 仅留图标空间 */
+}
+body.collapsed .sidebar li::before{
+  content:'▪';         /* 简单占位图标，可按需换 SVG/字体图标 */
+  font-size:16px;
+  color:#1890ff;
+}
+/* 页眉 logo */
+.logo-header{
+  height:32px;
+  margin-right:12px;
+}
+
+/* 页脚 logo */
+.logo-footer{
+  height:24px;
+  margin-right:8px;
+  vertical-align:middle;
+}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- 左侧菜单 -->
+    <aside class="sidebar">
+    	<button id="toggleBtn" class="hamburger" title="折叠/展开菜单">
+  			<span></span><span></span><span></span>
+			</button>
+      <div class="logo">AI 应用门户</div>
+      <ul id="menu">
+        <li data-src="pages/home.html" class="active">首页</li>
+        <li data-src="pages/about.html">关于我们</li>
+        <li data-src="pages/services.html">服务项目</li>
+        <li data-src="pages/contact.html">联系我们</li>
+      </ul>
+    </aside>
+
+    <!-- 右侧 -->
+    <div class="main">
+      <!-- 页眉 -->
+      <header class="header">
+      	<img src="logo-header.png" alt="公司Logo" class="logo-header">
+        <div class="welcome">欢迎，内部同事</div>
+        <div class="time" id="timestamp">--</div>
+      </header>
+
+      <!-- 主内容（iframe） -->
+      <section class="content">
+        <iframe id="pageFrame" src="pages/home.html"></iframe>
+      </section>
+
+      <!-- 页脚 -->
+      <footer class="footer">
+      	<img src="logo-footer.png" alt="公司Logo" class="logo-footer">
+        © 2025 公司名称 · 版权所有
+      </footer>
+    </div>
+  </div>
+
+  <!-- 交互脚本 -->
+  <script>
+    // 动态切换 iframe 地址
+    const menuItems = document.querySelectorAll('#menu li');
+    const frame = document.getElementById('pageFrame');
+    menuItems.forEach(item=>{
+      item.addEventListener('click', ()=>{
+        menuItems.forEach(i=>i.classList.remove('active'));
+        item.classList.add('active');
+        frame.src = item.dataset.src;
+      });
+    });
+
+    // 实时时间戳
+    const timeBox = document.getElementById('timestamp');
+    function setTime(){
+      const now = new Date();
+      timeBox.textContent = now.toLocaleString('zh-CN');
+    }
+    setTime();
+    setInterval(setTime, 1000);
+    
+  // 折叠/展开侧边栏
+const toggleBtn = document.getElementById('toggleBtn');
+toggleBtn.addEventListener('click', ()=>{
+  document.body.classList.toggle('collapsed');
+});  
+  </script>
+</body>
+</html>

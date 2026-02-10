@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>首页 - AI 仪表盘</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <style>
+    html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;}
+    .swiper{height:100%;}
+    .swiper-slide{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+      background-size:cover;
+      background-position:center;
+    }
+    /* 暗色遮罩 */
+    .swiper-slide::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,.55);
+    }
+    /* 文字容器 */
+    .slide-content{
+      position:relative;
+      z-index:2;
+      max-width:620px;
+      padding:0 24px;
+    }
+    .slide-content h2{
+      font-size:2.5rem;
+      margin-bottom:.5em;
+      line-height:1.2;
+    }
+    .slide-content p{
+      font-size:1.25rem;
+      line-height:1.5;
+    }
+    /* 打字机光标 */
+    .type-cursor{
+      border-right:2px solid #fff;
+      animation:blink 1s steps(1) infinite;
+    }
+    @keyframes blink{50%{border-color:transparent}}
+  </style>
+</head>
+<body>
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      <!-- 第 1 屏 -->
+      <div class="swiper-slide" style="background-image:url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1350&q=80')">
+        <div class="slide-content">
+          <h2 id="title1"></h2>
+          <p id="desc1"></p>
+        </div>
+      </div>
+
+      <!-- 第 2 屏 -->
+      <div class="swiper-slide" style="background-image:url('https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1350&q=80')">
+        <div class="slide-content">
+          <h2 id="title2"></h2>
+          <p id="desc2"></p>
+        </div>
+      </div>
+
+      <!-- 第 3 屏 -->
+      <div class="swiper-slide" style="background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1350&q=80')">
+        <div class="slide-content">
+          <h2 id="title3"></h2>
+          <p id="desc3"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    /* 每屏文字内容 */
+    const slides = [
+      {title:'数据洞察，即刻呈现',desc:'AI 仪表盘让复杂数据一目了然'},
+      {title:'智能客服 7×24 在线',desc:'自然语言对话，精准回答客户问题'},
+      {title:'流程自动化，效率倍增',desc:'把重复工作交给 AI，让团队专注创新'}
+    ];
+
+    /* 打字机效果 */
+    function typeWriter(el,text,speed=60){
+      el.innerHTML='';
+      let i=0;
+      const cursor=document.createElement('span');
+      cursor.className='type-cursor';
+      el.appendChild(cursor);
+      const timer=setInterval(()=>{
+        if(i<text.length){
+          cursor.insertAdjacentText('beforebegin',text.charAt(i));
+          i++;
+        }else{
+          cursor.remove();
+          clearInterval(timer);
+        }
+      },speed);
+    }
+
+    /* 初始化 Swiper */
+    const swiper=new Swiper('.swiper',{
+      loop:true,
+      autoplay:{delay:7000,disableOnInteraction:false},
+      pagination:{el:'.swiper-pagination',clickable:true},
+      navigation:{nextEl:'.swiper-button-next',prevEl:'.swiper-button-prev'},
+      on:{
+        /* 每屏开始：打字机 */
+        slideChangeTransitionStart:function(){
+          const realIndex=this.realIndex;
+          const {title,desc}=slides[realIndex];
+          typeWriter(document.getElementById(`title${realIndex+1}`),title,60);
+          setTimeout(()=>typeWriter(document.getElementById(`desc${realIndex+1}`),desc,45),title.length*60+200);
+        }
+      }
+    });
+
+    /* 第一次进入：立即播放第一屏 */
+    swiper.emit('slideChangeTransitionStart');
+  </script>
+</body>
+</html>
